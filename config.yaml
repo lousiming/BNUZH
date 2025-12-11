@@ -1,0 +1,48 @@
+# ==========================================
+# Universal 3D Scene Graph Config
+# ==========================================
+
+# [Path Settings] 路径设置
+paths:
+  dataset_root: "/mnt/my_hub2/dataset/openeqa/hm3d-v0"   # 你的数据集根目录
+  output_base_root: "./output_results"           # 结果输出目录
+  class_file: "./scannet200_classes.txt"         # 类别列表文件
+  model_dir: "./weights"                         # 模型权重文件夹
+
+# [Data Format] 数据格式适配 (核心修改点)
+data_format:
+  rgb_suffix: "-rgb.png"    # 彩色图后缀 (例如 .jpg, _color.png)
+  depth_suffix: "-depth.png" # 深度图后缀
+  pose_suffix: ".txt"       # 位姿文件后缀
+  img_width: 640            # 统一处理的宽度
+  img_height: 480           # 统一处理的高度
+
+# [Model Weights] 模型权重
+models:
+  yolo_weight: "/mnt/my_hub2/model/yolov8l-world.pt"
+  sam_weight: "/mnt/my_hub2/model/sam_l.pt"
+  clip_weight: "/mnt/my_hub2/model/open_clip_pytorch_model.bin"
+  clip_model_type: "ViT-H-14"
+
+# [VLM Settings] 大模型配置
+vlm:
+  model_name: "qwen25-vl"
+  api_base: "http://llm.bnuzh.edu.cn:9080/v1"
+  api_key: "sk-FhkfMliBKLU4h4NYC1Da5dB600E64205Bf48F5B6E3A038E4"
+  temperature: 0.1
+  max_tokens: 20
+
+# [Processing Parameters] 处理参数
+params:
+  device: "cuda"
+  match_thresh: 0.65       # 物体相似度合并阈值
+  conf_thresh: 0.15        # YOLO置信度
+  depth_scale: 1000.0      # [关键] 深度图数值除以多少等于米 (HM3D是6553.5, TUM是5000)
+  stride: 2                # 每隔几帧处理一次 (跳帧)
+  end_frame: -1            # -1 处理所有帧
+  max_save_images: 20      # 每个物体保存多少张图
+
+# [Batch Execution] 批量运行
+batch:
+  python_exe: "python"
+  continue_on_error: true

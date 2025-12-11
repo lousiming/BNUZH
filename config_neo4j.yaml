@@ -1,0 +1,21 @@
+# ==========================================
+# Neo4j Knowledge Graph Importer Config
+# ==========================================
+
+# [Database Connection] Neo4j 连接配置
+neo4j:
+  uri: "bolt://localhost:7688"
+  user: "neo4j"
+  password: "00000000"  # 请修改为实际密码
+
+# [Path Settings] 数据路径配置
+paths:
+  # 场景图 JSON 文件所在的根目录
+  # 程序会递归扫描该目录下所有 scene_graph_*.json 文件
+  results_root: "/home/eg4/lsm_test/bishe/框架/通用框架代码/output_results"
+
+# [Import Options] 导入选项
+options:
+  clear_db_before_start: false  # 启动前是否清空整个数据库 (慎用!)
+  force_update: true           # 如果场景已存在，是否强制覆盖 (true: 删除旧的重新导; false: 跳过)
+  batch_size: 10               # 批量写入时的批次大小 (优化性能)
